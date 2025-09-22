@@ -16,6 +16,31 @@ Dokumen ini berisi panduan singkat untuk memilih library **alert/toast** yang am
   * Tampilan modern, customizable.
 * Cocok untuk: Notifikasi kecil (toast) atau interaksi konfirmasi.
 
+#### Contoh penggunaan:
+
+```php
+// Livewire Component
+$this->dispatch('swal:confirm', [
+    'title' => 'Yakin mau hapus?',
+    'text' => 'Data tidak bisa dikembalikan!',
+]);
+```
+
+```js
+// resources/js/app.js
+window.addEventListener('swal:confirm', event => {
+    Swal.fire({
+        title: event.detail.title,
+        text: event.detail.text,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, hapus!',
+    });
+});
+```
+
+---
+
 ### 2. **WireUI notify()**
 
 * Fungsi: Built-in notification untuk Livewire.
@@ -26,6 +51,18 @@ Dokumen ini berisi panduan singkat untuk memilih library **alert/toast** yang am
   * Ringan dan minimal setup.
 * Cocok untuk: Project yang full berbasis Livewire.
 
+#### Contoh penggunaan:
+
+```php
+// Livewire Component
+$this->notification()->success(
+    $title = 'Data berhasil disimpan',
+    $description = 'Semua perubahan sudah masuk ke database.'
+);
+```
+
+---
+
 ### 3. **Toastr.js**
 
 * Fungsi: Toast ringan.
@@ -35,6 +72,22 @@ Dokumen ini berisi panduan singkat untuk memilih library **alert/toast** yang am
   * Ringan & stabil.
   * Aman dipakai bareng Livewire.
 * Cocok untuk: Notifikasi cepat tanpa modal.
+
+#### Contoh penggunaan:
+
+```php
+// Livewire Component
+$this->dispatch('toastr:success', [
+    'message' => 'Data berhasil diperbarui!'
+]);
+```
+
+```js
+// resources/js/app.js
+window.addEventListener('toastr:success', event => {
+    toastr.success(event.detail.message);
+});
+```
 
 ---
 
